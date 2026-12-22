@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title={`404 — ${SITE.name}`} lang="pl" noindex={true}>
+  <Header lang="pl" switchHref="/en/" isHome={false} />
+  <main id="main" class="mx-auto max-w-[1120px] px-6 py-32 sm:px-8">
+    <p class="font-mono text-xs text-faint">404</p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink">
+      Nie znaleziono strony.
+    </h1>
+    <p class="mt-4 max-w-md text-muted">
+      Adres może być nieaktualny albo zawierać literówkę.
+    </p>
+    <div class="mt-8">
+      <a href="/" class="u-link text-sm font-medium text-ink">
+        Wróć na stronę główną
+      </a>
+    </div>
+  </main>
+</BaseLayout>

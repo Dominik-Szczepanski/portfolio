@@ -1,0 +1,61 @@
+---
+import { SITE } from '../config/site';
+import { COPY, type Locale } from '../i18n/content';
+
+interface Props {
+  lang: Locale;
+  switchHref: string;
+  isHome?: boolean;
+}
+
+const { lang, switchHref, isHome = true } = Astro.props;
+const t = COPY[lang];
+const homeHref = lang === 'pl' ? '/' : '/en/';
+const prefix = isHome ? '' : homeHref;
+// Switching to Polish on the root must never be bounced back to /en/ by the
+// edge geo-routing (Polish speakers abroad / on VPN): `?lang=pl` opts out.
+// The canonical URL of `/` stays clean (BaseLayout uses the pathname only).
+const languageHref = switchHref === '/' ? '/?lang=pl' : switchHref;
+---
+
+<header class="sticky top-0 z-40 border-b border-hairline bg-obsidian/90 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-6 px-6 sm:px-8">
+    <a
+      href={homeHref}
+      class="text-[14.5px] font-semibold tracking-[-0.015em] text-ink transition-colors hover:text-white"
+    >
+      {SITE.name}
+    </a>
+
+    <nav aria-label={lang === 'pl' ? 'Nawigacja główna' : 'Main navigation'} class="flex items-center gap-7">
+      <div class="hidden items-center gap-5 text-[13.5px] text-muted md:flex lg:gap-7">
+        <a href={`${prefix}#projekty`} class="transition-colors hover:text-ink">{t.nav.projects}</a>
+        <a href={`${prefix}#podejscie`} class="transition-colors hover:text-ink">{t.nav.approach}</a>
+        <a href={`${prefix}#o-mnie`} class="transition-colors hover:text-ink">{t.nav.about}</a>
+        <a href={`${prefix}#wspolpraca`} class="transition-colors hover:text-ink">{t.nav.clients}</a>
+        <a href={`${prefix}#kontakt`} class="transition-colors hover:text-ink">{t.nav.contact}</a>
+      </div>
+
+      <a
+        href={languageHref}
+        hreflang={lang === 'pl' ? 'en' : 'pl'}
+        title={lang === 'pl' ? 'Switch language to English' : 'Przełącz język na polski'}
+        class="inline-flex min-h-[32px] items-center px-1 font-mono text-[11.5px] tracking-[0.04em] text-faint transition-colors hover:text-ink"
+      >
+        {
+          lang === 'pl' ? (
+            <>
+              <strong class="font-medium text-ink">PL</strong> / EN
+              <span class="sr-only"> — English</span>
+            </>
+          ) : (
+            <>
+              PL / <strong class="font-medium text-ink">EN</strong>
+              <span class="sr-only"> — Polski</span>
+            </>
+          )
+        }
+      </a>
+    </nav>
+  </div>
+</header>

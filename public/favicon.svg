@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#090A0D" />
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="5.25" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+  <text x="16" y="21" text-anchor="middle" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">DS</text>
+</svg>

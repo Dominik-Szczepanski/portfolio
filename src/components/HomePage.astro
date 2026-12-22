@@ -1,0 +1,502 @@
+---
+import { Image } from 'astro:assets';
+import dominikPhoto from '../assets/dominik.jpg';
+import { SITE } from '../config/site';
+import { COPY, type Locale } from '../i18n/content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import KilovSchematic from './KilovSchematic.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = COPY[lang];
+// Header turns the Polish root into `/?lang=pl` so geo-routing never bounces it.
+const switchHref = lang === 'pl' ? '/en/' : '/';
+
+/** Split copy with `**emphasis**` markers into plain / strong segments. */
+const emphasis = (text: string) =>
+  text.split(/\*\*(.+?)\*\*/g).map((part, i) => ({ text: part, strong: i % 2 === 1 }));
+---
+
+<BaseLayout lang={lang} alternatePl="/" alternateEn="/en/">
+  <Header lang={lang} switchHref={switchHref} isHome={true} />
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="py-16 sm:py-24 lg:py-28">
+      <div class="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-12 px-6 sm:px-8 lg:grid-cols-[minmax(0,1.45fr)_272px] lg:gap-16">
+        <div>
+          <h1 class="text-[clamp(2.5rem,5.6vw,4.25rem)] leading-[1.03] font-bold tracking-[-0.035em] text-ink">
+            {SITE.name}
+          </h1>
+          <p class="mt-3 font-mono text-xs tracking-[0.03em] text-faint">
+            {SITE.role[lang]}
+          </p>
+
+          <p class="mt-7 max-w-[34ch] text-[clamp(1.1875rem,2.2vw,1.4375rem)] leading-[1.4] tracking-[-0.015em] text-muted">
+            {t.hero.lead}
+          </p>
+
+          <p class="mt-5 max-w-[52ch] text-[15.5px] leading-[1.72] text-muted">
+            {t.hero.noteBefore}
+            <strong class="font-medium text-ink">{t.hero.noteStrong}</strong>
+            {t.hero.noteAfter}
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-7">
+            <a
+              href="#projekty"
+              class="inline-flex items-center gap-2.5 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-obsidian transition-[transform,background-color] duration-150 hover:-translate-y-px hover:bg-white"
+            >
+              <span>{t.hero.ctaPrimary}</span>
+              <svg class="h-3.5 w-3.5 text-cobalt" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a href="#wspolpraca" class="u-link text-[14.5px] text-muted">
+              <span>{t.hero.ctaSecondary}</span>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-faint">
+            <a
+              href={SITE.links.github}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex min-h-[32px] items-center gap-1.5 transition-colors hover:text-ink"
+            >
+              <span>GitHub</span>
+              <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a
+              href={SITE.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex min-h-[32px] items-center gap-1.5 transition-colors hover:text-ink"
+            >
+              <span>LinkedIn</span>
+              <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              data-copy-email
+              data-copied-label={t.chapters.contact.copied}
+              title={t.chapters.contact.copyHint}
+              class="inline-flex min-h-[32px] cursor-pointer items-center transition-colors hover:text-ink"
+            >
+              {SITE.email}
+            </button>
+          </div>
+        </div>
+
+        <aside class="w-full max-w-[260px] lg:max-w-none">
+          <div class="group relative overflow-hidden border border-hairline bg-surface">
+            <span aria-hidden="true" class="pointer-events-none absolute top-2.5 left-2.5 z-10 h-2.5 w-2.5 border-t border-l border-white/30" />
+            <span aria-hidden="true" class="pointer-events-none absolute right-2.5 bottom-2.5 z-10 h-2.5 w-2.5 border-r border-b border-white/30" />
+            <Image
+              src={dominikPhoto}
+              alt={t.hero.portraitAlt}
+              widths={[320, 560, 800]}
+              sizes="(max-width: 1024px) 260px, 272px"
+              format="webp"
+              quality={85}
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[4/5] w-full object-cover object-top brightness-[0.9] contrast-[1.06] grayscale-[65%] transition-[filter] duration-500 group-hover:brightness-[0.95] group-hover:grayscale-[35%]"
+            />
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-obsidian/30"
+            />
+          </div>
+          <div class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-faint">
+            <span>{t.hero.portraitCaptionLeft}</span>
+            <span>{t.hero.portraitCaptionRight}</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 / PROJEKTY -->
+    <section id="projekty" class="border-t border-hairline py-20 sm:py-28">
+      <div class="mx-auto grid max-w-[1120px] grid-cols-1 items-start gap-8 px-6 sm:px-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+        <div class="lg:sticky lg:top-24">
+          <p class="font-mono text-[11.5px] tracking-[0.08em] text-faint uppercase">
+            {t.chapters.projects.num}
+          </p>
+          <p class="mt-1 text-[15px] font-medium text-muted">
+            {t.chapters.projects.title}
+          </p>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 class="text-[clamp(1.75rem,3.6vw,2.5rem)] leading-[1.1] font-bold tracking-[-0.03em] text-ink">
+              Kilov
+            </h2>
+            <span class="font-mono text-xs text-faint">
+              {t.chapters.projects.kilovMeta}
+            </span>
+          </div>
+
+          <p class="mt-4 max-w-[58ch] text-[16.5px] leading-[1.72] text-muted">
+            {t.chapters.projects.kilovLeadBefore}
+            <strong class="font-medium text-ink">{t.chapters.projects.kilovLeadStrong}</strong>
+            {t.chapters.projects.kilovLeadAfter}
+          </p>
+
+          <dl
+            aria-label={t.chapters.projects.kilovFactsLabel}
+            class="mt-8 grid grid-cols-1 border-y border-hairline sm:grid-cols-3"
+          >
+            {
+              t.chapters.projects.kilovFacts.map((fact) => (
+                <div class="flex items-baseline justify-between gap-4 border-b border-hairline py-4 last:border-b-0 sm:block sm:border-b-0 sm:border-l sm:px-5 sm:first:border-l-0 sm:first:pl-0">
+                  <dt class="font-mono text-[11px] tracking-[0.04em] text-faint">{fact.label}</dt>
+                  <dd class="text-[15px] font-semibold tracking-[-0.01em] text-ink sm:mt-1.5">{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div class="mt-9">
+            <KilovSchematic lang={lang} />
+          </div>
+
+          <div class="mt-6">
+            <a
+              href={t.chapters.projects.kilovReadHref}
+              class="u-link text-[14.5px] font-medium text-ink"
+            >
+              <span>{t.chapters.projects.kilovReadLink}</span>
+              <svg class="h-3.5 w-3.5 text-cobalt" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Hairline Work Index -->
+          <div class="mt-16 border-t border-hairline">
+            {
+              t.chapters.projects.workIndex.map((item) =>
+                'details' in item ? (
+                  <details class="group border-b border-hairline">
+                    <summary class="grid cursor-pointer list-none grid-cols-1 items-baseline gap-2 py-6 transition-[padding] duration-200 hover:pl-2.5 sm:grid-cols-[1.05fr_1.65fr_auto] sm:gap-6 [&::-webkit-details-marker]:hidden">
+                      <strong class="text-base font-semibold tracking-[-0.01em] text-ink">
+                        {item.title}
+                      </strong>
+                      <span class="text-[14.5px] text-muted">{item.desc}</span>
+                      <span class="inline-flex items-center gap-2 font-mono text-xs whitespace-nowrap text-faint transition-colors group-hover:text-cobalt group-open:text-cobalt">
+                        <span>{item.when}</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="group-open:hidden">{t.chapters.projects.expandLabel}</span>
+                        <span class="hidden group-open:inline">{t.chapters.projects.collapseLabel}</span>
+                        <svg
+                          class="h-3 w-3 transition-transform duration-200 group-open:rotate-180"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M4 6l4 4 4-4"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </summary>
+
+                    <div class="border-t border-hairline pt-6 pb-8 sm:pl-4">
+                      <p class="max-w-[62ch] text-[14.5px] leading-[1.72] text-muted">
+                        {item.details.intro}
+                      </p>
+
+                      <p class="mt-6 font-mono text-[11px] tracking-[0.06em] text-faint uppercase">
+                        {item.details.roleHeading}
+                      </p>
+                      <dl class="mt-3 border-t border-hairline">
+                        {item.details.contributions.map((entry) => (
+                          <div class="grid grid-cols-1 items-baseline gap-1.5 border-b border-hairline py-3.5 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-6">
+                            <dt class="text-[14px] font-medium text-ink">{entry.area}</dt>
+                            <dd class="max-w-[58ch] text-[14px] leading-[1.68] text-muted">{entry.body}</dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs">
+                        {item.details.links.map((link) => (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            class="u-link text-ink"
+                          >
+                            <span>{link.label}</span>
+                            <svg class="h-3 w-3 text-cobalt" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <path
+                                d="M5 11 11 5m0 0H6m5 0v5"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                            </svg>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </details>
+                ) : item.external ? (
+                  <a
+                    href={SITE.links.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="group grid grid-cols-1 items-baseline gap-2 border-b border-hairline py-6 transition-[padding] duration-200 hover:pl-2.5 sm:grid-cols-[1.05fr_1.65fr_auto] sm:gap-6"
+                  >
+                    <strong class="text-base font-semibold tracking-[-0.01em] text-ink">
+                      {item.title}
+                    </strong>
+                    <span class="text-[14.5px] text-muted">{item.desc}</span>
+                    <span class="inline-flex items-center gap-1.5 font-mono text-xs whitespace-nowrap text-faint transition-colors group-hover:text-cobalt">
+                      <span>{item.when}</span>
+                      <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </a>
+                ) : (
+                  <div class="grid grid-cols-1 items-baseline gap-2 border-b border-hairline py-6 sm:grid-cols-[1.05fr_1.65fr_auto] sm:gap-6">
+                    <strong class="text-base font-semibold tracking-[-0.01em] text-ink">
+                      {item.title}
+                    </strong>
+                    <span class="text-[14.5px] text-muted">{item.desc}</span>
+                    <span class="font-mono text-xs whitespace-nowrap text-faint">
+                      {item.when}
+                    </span>
+                  </div>
+                ),
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / PODEJŚCIE -->
+    <section id="podejscie" class="border-t border-hairline py-20 sm:py-28">
+      <div class="mx-auto grid max-w-[1120px] grid-cols-1 items-start gap-8 px-6 sm:px-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+        <div class="lg:sticky lg:top-24">
+          <p class="font-mono text-[11.5px] tracking-[0.08em] text-faint uppercase">
+            {t.chapters.approach.num}
+          </p>
+          <p class="mt-1 text-[15px] font-medium text-muted">
+            {t.chapters.approach.title}
+          </p>
+        </div>
+
+        <div>
+          <h2 class="max-w-[27ch] text-[clamp(1.5rem,3vw,2.125rem)] leading-[1.24] font-semibold tracking-[-0.025em] text-ink">
+            {t.chapters.approach.statementLead}
+            <span class="font-medium text-muted">{t.chapters.approach.statementRest}</span>
+          </h2>
+
+          <div class="mt-14 border-t border-hairline">
+            {
+              t.chapters.approach.rows.map((row) => (
+                <div class="grid grid-cols-1 items-baseline gap-3 border-b border-hairline py-7 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-7">
+                  <h3 class="text-[15px] font-semibold text-ink">{row.title}</h3>
+                  <p class="max-w-[54ch] text-[15.5px] leading-[1.72] text-muted">{row.body}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / O MNIE -->
+    <section id="o-mnie" class="border-t border-hairline py-20 sm:py-28">
+      <div class="mx-auto grid max-w-[1120px] grid-cols-1 items-start gap-8 px-6 sm:px-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+        <div class="lg:sticky lg:top-24">
+          <p class="font-mono text-[11.5px] tracking-[0.08em] text-faint uppercase">
+            {t.chapters.about.num}
+          </p>
+          <p class="mt-1 text-[15px] font-medium text-muted">
+            {t.chapters.about.title}
+          </p>
+        </div>
+
+        <div>
+          <h2 class="max-w-[30ch] text-[clamp(1.5rem,3vw,2.125rem)] leading-[1.24] font-semibold tracking-[-0.025em] text-ink">
+            {t.chapters.about.heading}
+          </h2>
+
+          <div class="mt-14 border-t border-hairline">
+            {
+              t.chapters.about.rows.map((row) => (
+                <div class="grid grid-cols-1 items-baseline gap-3 border-b border-hairline py-7 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-7">
+                  <h3 class="text-[15px] font-semibold text-ink">{row.title}</h3>
+                  <p class="max-w-[58ch] text-[15.5px] leading-[1.72] text-muted">
+                    {emphasis(row.body).map((seg) =>
+                      seg.strong ? <strong class="font-medium text-ink">{seg.text}</strong> : seg.text,
+                    )}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / WSPÓŁPRACA -->
+    <section id="wspolpraca" class="border-t border-hairline py-20 sm:py-28">
+      <div class="mx-auto grid max-w-[1120px] grid-cols-1 items-start gap-8 px-6 sm:px-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+        <div class="lg:sticky lg:top-24">
+          <p class="font-mono text-[11.5px] tracking-[0.08em] text-faint uppercase">
+            {t.chapters.clients.num}
+          </p>
+          <p class="mt-1 text-[15px] font-medium text-muted">
+            {t.chapters.clients.title}
+          </p>
+        </div>
+
+        <div>
+          <h2 class="max-w-[44ch] text-[clamp(1.25rem,2.3vw,1.5625rem)] leading-[1.38] font-medium tracking-[-0.02em] text-ink">
+            {t.chapters.clients.lead}
+          </h2>
+
+          <div class="mt-11 grid grid-cols-1 gap-10 border-y border-hairline py-8 sm:grid-cols-2 sm:gap-11">
+            {
+              t.chapters.clients.cols.map((col) => (
+                <div>
+                  <h3 class="text-base font-semibold text-ink">{col.title}</h3>
+                  <p class="mt-2.5 text-[15px] leading-[1.7] text-muted">{col.body}</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <dl aria-label={t.chapters.clients.boundariesLabel} class="mt-8 border-t border-hairline">
+            {
+              t.chapters.clients.boundaries.map((item, i) => (
+                <div class="grid grid-cols-1 items-baseline gap-1.5 border-b border-hairline py-4 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-7">
+                  <dt class="font-mono text-[11px] tracking-[0.06em] text-faint uppercase">{item.label}</dt>
+                  <dd class="max-w-[62ch] text-[14.5px] leading-[1.68] text-muted">
+                    {emphasis(item.body).map((seg) =>
+                      seg.strong ? <strong class="font-medium text-ink">{seg.text}</strong> : seg.text,
+                    )}
+                    {i === t.chapters.clients.boundaries.length - 1 && (
+                      <>
+                        {' '}
+                        <a href={`mailto:${SITE.email}`} class="u-link font-medium text-ink">
+                          {SITE.email}
+                        </a>
+                      </>
+                    )}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <p class="mt-6 max-w-[58ch] text-[14.5px] leading-[1.68] text-faint">
+            {t.chapters.clients.footnote}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / KONTAKT -->
+    <section id="kontakt" class="border-t border-hairline pt-24 pb-16 sm:pt-32 sm:pb-20">
+      <div class="mx-auto max-w-[1120px] px-6 sm:px-8">
+        <p class="mb-5 font-mono text-[11.5px] tracking-[0.08em] text-faint uppercase">
+          {t.chapters.contact.num} / {t.chapters.contact.label}
+        </p>
+        <h2 class="text-[clamp(2.375rem,6vw,4.125rem)] leading-[1.04] font-bold tracking-[-0.04em] text-ink">
+          {t.chapters.contact.heading}
+        </h2>
+
+        <div class="mt-7 flex flex-wrap items-baseline justify-between gap-6 border-b border-hairline pb-16">
+          <button
+            type="button"
+            data-copy-email
+            data-copied-label={t.chapters.contact.copied}
+            title={t.chapters.contact.copyHint}
+            class="u-link cursor-pointer text-[clamp(1.125rem,2.4vw,1.5rem)] font-medium tracking-[-0.015em] text-ink"
+          >
+            {SITE.email}
+          </button>
+
+          <div class="flex flex-wrap items-center gap-7 font-mono text-[12.5px] text-muted">
+            <a
+              href={SITE.links.github}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+            >
+              <span>GitHub</span>
+              <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              href={SITE.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+            >
+              <span>LinkedIn</span>
+              <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <footer class="mt-7 flex flex-wrap items-center justify-between gap-3 font-mono text-[11.5px] text-faint">
+          <span>{t.chapters.contact.footerLeft}</span>
+          <span>{t.chapters.contact.footerRight}</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <span id="copy-live" class="sr-only" aria-live="polite"></span>
+
+  <script>
+    const live = document.getElementById('copy-live');
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.textContent?.trim() ?? '';
+        const copied = btn.getAttribute('data-copied-label') ?? 'Copied';
+        if (!email || email === copied) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          btn.textContent = copied;
+          if (live) live.textContent = copied;
+          setTimeout(() => {
+            btn.textContent = email;
+          }, 1800);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    });
+  </script>
+</BaseLayout>

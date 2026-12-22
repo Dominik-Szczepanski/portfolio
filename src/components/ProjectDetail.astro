@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { SITE } from '../config/site';
+import { COPY, type Locale } from '../i18n/content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import KilovSchematic from './KilovSchematic.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const { Content } = await render(project);
+const t = COPY[lang];
+const slug = project.data.routeSlug;
+const plPath = `/projekty/${slug}/`;
+const enPath = `/en/projects/${slug}/`;
+const switchHref = lang === 'pl' ? enPath : plPath;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${project.data.title} — ${SITE.name}`}
+  description={project.data.summary}
+  alternatePl={plPath}
+  alternateEn={enPath}
+>
+  <Header lang={lang} switchHref={switchHref} isHome={false} />
+
+  <main id="main" class="mx-auto max-w-[740px] px-6 py-16 sm:px-8 sm:py-24">
+    <a
+      href={t.caseStudy.backHref}
+      class="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink"
+    >
+      <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M13 8H3m0 0 4-4M3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>{t.caseStudy.back}</span>
+    </a>
+
+    <header class="mt-10 border-b border-hairline pb-10">
+      <p class="font-mono text-xs text-faint">
+        {project.data.year} · {project.data.role} · {project.data.statusLabel}
+      </p>
+      <h1 class="mt-3 text-[clamp(2.25rem,5vw,3.25rem)] leading-[1.06] font-bold tracking-[-0.035em] text-ink">
+        {project.data.title}
+      </h1>
+      <p class="mt-3 text-lg text-muted">
+        {project.data.subtitle}
+      </p>
+    </header>
+
+    {
+      slug === 'kilov' && (
+        <div class="mt-10">
+          <KilovSchematic lang={lang} />
+        </div>
+      )
+    }
+
+    <article class="mt-12 space-y-5 text-[16px] leading-[1.75] text-muted [&_code]:font-mono [&_code]:text-[13.5px] [&_code]:text-ink [&_strong]:font-semibold [&_strong]:text-ink [&_h2]:pt-6 [&_h2]:text-[18px] [&_h2]:font-semibold [&_h2]:tracking-[-0.015em] [&_h2]:text-ink">
+      <Content />
+    </article>
+
+    <footer class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-8 font-mono text-xs text-faint">
+      <a
+        href={t.caseStudy.backHref}
+        class="inline-flex items-center gap-2 transition-colors hover:text-ink"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13 8H3m0 0 4-4M3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>{t.caseStudy.back}</span>
+      </a>
+      <a href={`${t.caseStudy.backHref}#kontakt`} class="text-cobalt transition-colors hover:text-ink">
+        {SITE.email}
+      </a>
+    </footer>
+  </main>
+</BaseLayout>

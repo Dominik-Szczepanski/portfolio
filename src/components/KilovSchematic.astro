@@ -1,0 +1,131 @@
+---
+import { COPY, type Locale } from '../i18n/content';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const s = COPY[lang].schematic;
+const positions = [24, 236, 448, 622];
+---
+
+<div class="border border-hairline bg-surface px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6">
+  <!-- Desktop / Tablet horizontal schematic -->
+  <div class="hidden sm:block">
+    <svg
+      viewBox="0 0 740 132"
+      class="block h-auto w-full"
+      role="img"
+      aria-label={s.ariaLabel}
+    >
+      <line
+        x1="24"
+        y1="64"
+        x2="622"
+        y2="64"
+        stroke="rgba(255,255,255,0.16)"
+        stroke-width="1"
+        stroke-dasharray="3 4"
+      />
+      <line x1="24" y1="64" x2="448" y2="64" stroke="#5B8DEF" stroke-width="1.4" />
+
+      {
+        s.nodes.map((node, i) => {
+          const x = positions[i];
+          const planned = i === 3;
+          return (
+            <g>
+              <circle
+                cx={x}
+                cy="64"
+                r={planned ? '3.5' : '4'}
+                fill={planned ? '#0F1116' : '#5B8DEF'}
+                stroke={planned ? 'rgba(255,255,255,0.45)' : 'none'}
+                stroke-width={planned ? '1.3' : undefined}
+              />
+              <text
+                x={x}
+                y="26"
+                fill="#828A99"
+                font-family="var(--font-jetbrains), monospace"
+                font-size="10"
+              >
+                {node.code}
+              </text>
+              <text
+                x={x}
+                y="46"
+                fill={planned ? '#A0A7B4' : '#F3F4F6'}
+                font-family="var(--font-jakarta), sans-serif"
+                font-size="13.5"
+                font-weight={planned ? '500' : '600'}
+              >
+                {node.title}
+              </text>
+              <text
+                x={x}
+                y="92"
+                fill={planned ? '#828A99' : '#A0A7B4'}
+                font-family="var(--font-jetbrains), monospace"
+                font-size="10.5"
+              >
+                {node.sub1}
+              </text>
+              {node.sub2 && (
+                <text
+                  x={x}
+                  y="110"
+                  fill="#828A99"
+                  font-family="var(--font-jetbrains), monospace"
+                  font-size="10"
+                >
+                  {node.sub2}
+                </text>
+              )}
+            </g>
+          );
+        })
+      }
+    </svg>
+  </div>
+
+  <!-- Mobile vertical schematic (zero horizontal scroll) -->
+  <ol class="relative space-y-5 pl-6 sm:hidden" aria-label={s.ariaLabel}>
+    <span
+      aria-hidden="true"
+      class="absolute top-2 bottom-2 left-[5px] w-px bg-cobalt/70"
+    />
+    {
+      s.nodes.map((node, i) => {
+        const planned = i === 3;
+        return (
+          <li class="relative">
+            <span
+              aria-hidden="true"
+              class:list={[
+                'absolute top-1.5 -left-6 h-2.5 w-2.5 rounded-full',
+                planned
+                  ? 'border border-white/45 bg-surface'
+                  : 'bg-cobalt',
+              ]}
+            />
+            <div class="flex items-baseline justify-between gap-2">
+              <strong class:list={['text-sm font-semibold', planned ? 'text-muted' : 'text-ink']}>
+                {node.title}
+              </strong>
+              <span class="font-mono text-[10px] text-faint">{node.code}</span>
+            </div>
+            <p class="mt-0.5 font-mono text-[11px] text-muted">{node.sub1}</p>
+            {node.sub2 && <p class="font-mono text-[10.5px] text-faint">{node.sub2}</p>}
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4 font-mono text-[11px] text-faint">
+    <span>{s.captionLeft}</span>
+    <span>{s.captionRight}</span>
+  </div>
+</div>
