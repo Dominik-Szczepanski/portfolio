@@ -51,6 +51,21 @@ const switchHref = lang === 'pl' ? enPath : plPath;
       <p class="mt-3 text-lg text-muted">
         {project.data.subtitle}
       </p>
+      {
+        project.data.liveUrl && (
+          <a
+            href={project.data.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="u-link mt-6 text-[14.5px] font-medium text-ink"
+          >
+            <span>{t.caseStudy.liveLink}</span>
+            <svg class="h-3 w-3 text-cobalt" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        )
+      }
     </header>
 
     {

@@ -43,6 +43,8 @@ export const COPY = {
         ],
         kilovReadLink: 'Przeczytaj pełny opis projektu',
         kilovReadHref: '/projekty/kilov/',
+        kilovSiteLink: 'Strona aplikacji',
+        kilovSiteHref: 'https://kilov.dszczepanski.dev/',
         expandLabel: 'Rozwiń',
         collapseLabel: 'Zwiń',
         workIndex: [
@@ -86,6 +88,13 @@ export const COPY = {
             external: true,
           },
           {
+            title: 'Kilov — landing page',
+            desc: 'Strona produktu: co już działa, co jest gotowe w kodzie, a co dopiero w planach',
+            when: '2026',
+            external: true,
+            href: 'https://kilov.dszczepanski.dev/',
+          },
+          {
             title: 'Zespół post-punkowy',
             desc: 'Klimatyczny hub zamiast Linktree — muzyka, koncerty i press kit',
             when: 'Q1 2027',
@@ -95,12 +104,6 @@ export const COPY = {
             title: 'Biuro rachunkowe',
             desc: 'Wizytówka weryfikacyjna dla klientów z poleceń i lokalne SEO',
             when: 'Q1 2027',
-            external: false,
-          },
-          {
-            title: 'Kilov — landing page',
-            desc: 'Publiczna strona produktu: cel, kolejne fazy i wyniki ich walidacji',
-            when: 'W planach',
             external: false,
           },
         ],
@@ -197,6 +200,7 @@ export const COPY = {
     caseStudy: {
       back: 'Powrót na stronę główną',
       backHref: '/',
+      liveLink: 'Strona aplikacji',
     },
   },
   en: {
@@ -237,6 +241,8 @@ export const COPY = {
         ],
         kilovReadLink: 'Read full project write-up',
         kilovReadHref: '/en/projects/kilov/',
+        kilovSiteLink: 'App website',
+        kilovSiteHref: 'https://kilov.dszczepanski.dev/en/',
         expandLabel: 'Details',
         collapseLabel: 'Hide',
         workIndex: [
@@ -280,6 +286,13 @@ export const COPY = {
             external: true,
           },
           {
+            title: 'Kilov — landing page',
+            desc: 'Product page: what works today, what is ready in code, and what is still planned',
+            when: '2026',
+            external: true,
+            href: 'https://kilov.dszczepanski.dev/en/',
+          },
+          {
             title: 'Post-punk band',
             desc: 'Atmospheric hub replacing Linktree — music, shows, and press kit',
             when: 'Q1 2027',
@@ -289,12 +302,6 @@ export const COPY = {
             title: 'Accounting firm',
             desc: 'Referral-ready business site with local SEO and clean GDPR setup',
             when: 'Q1 2027',
-            external: false,
-          },
-          {
-            title: 'Kilov — landing page',
-            desc: 'Public product page: the goal, each phase, and how it was validated',
-            when: 'Planned',
             external: false,
           },
         ],
@@ -390,6 +397,7 @@ export const COPY = {
     caseStudy: {
       back: 'Back to homepage',
       backHref: '/en/',
+      liveLink: 'App website',
     },
   },
 } as const;

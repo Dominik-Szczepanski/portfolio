@@ -10,6 +10,7 @@ status: active
 statusLabel: Faza 1 · walidacja
 featured: true
 order: 1
+liveUrl: https://kilov.dszczepanski.dev/
 ---
 
 Kilov to moja autorska aplikacja mobilna, realizowana również jako praca licencjacka. Cel jest prosty: zamiast 3–4 osobnych aplikacji na abonament — trackera treningów, dziennika kalorii i codziennych list — jedna spójna, osobista aplikacja, która działa offline i należy do mnie, a nie do kolejnego cennika.

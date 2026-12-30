@@ -10,6 +10,7 @@ status: active
 statusLabel: Phase 1 · in validation
 featured: true
 order: 1
+liveUrl: https://kilov.dszczepanski.dev/en/
 ---
 
 Kilov is my own mobile app, also built as my bachelor's thesis. The goal is simple: instead of 3–4 separate subscription apps — a workout tracker, a calorie log, and daily lists — one cohesive personal app that works offline and belongs to me, not to another pricing page.
