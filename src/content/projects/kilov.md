@@ -2,8 +2,8 @@
 routeSlug: kilov
 locale: pl
 title: Kilov
-subtitle: Jedna aplikacja offline-first zamiast kilku abonamentów
-summary: Kilov zastępuje 3–4 osobne, abonamentowe aplikacje (tracker treningów, dziennik kalorii, codzienne listy) jedną spójną aplikacją offline-first. Faza 1 — treningi — ma lokalną bazę SQLite, 479 testów jednostkowych i przechodzi 4-tygodniową walidację na siłowni.
+subtitle: Cały tydzień zawodnika w jednym dzienniku, także bez internetu
+summary: Kilov to dziennik treningowy offline-first dla zawodników, którzy trenują według planu trenera. Faza 1 — treningi — ma lokalną bazę SQLite, 479 testów jednostkowych i przechodzi 4-tygodniową walidację na siłowni.
 year: '2026'
 role: Praca licencjacka
 status: active
@@ -13,11 +13,13 @@ order: 1
 liveUrl: https://kilov.dszczepanski.dev/
 ---
 
-Kilov to moja autorska aplikacja mobilna, realizowana również jako praca licencjacka. Cel jest prosty: zamiast 3–4 osobnych aplikacji na abonament — trackera treningów, dziennika kalorii i codziennych list — jedna spójna, osobista aplikacja, która działa offline i należy do mnie, a nie do kolejnego cennika.
+Kilov to moja autorska aplikacja mobilna, realizowana również jako praca licencjacka. To dziennik dla zawodników, którzy trenują według planu trenera: siłownia, kondycja i mecz w jednym tygodniu, z danymi zapisanymi na telefonie i bez potrzeby internetu.
+
+Dziś w buildzie testowym działa siłownia. Tydzień z rugby, biegiem i meczem oraz plany w pliku dla drużyny są gotowe w kodzie, przed wydaniem. Jedzenie i waga są w planach.
 
 ## Faza po fazie, z twardym kryterium
 
-Kilov nie powstaje „wszystko naraz”. Każdy moduł musi najpierw udowodnić, że realnie zastępuje dedykowaną aplikację — dopiero wtedy ruszam z kolejnym. Faza 1 to treningi, a jej test jest bezlitosny: przez 4 tygodnie loguję **każdy** trening w Kilov, a nie w żadnej innej aplikacji.
+Kilov nie powstaje „wszystko naraz”. Każda faza ma twarde kryterium: musi sprawdzić się w codziennym użyciu, a nie tylko w testach. Faza 1 to treningi, a jej test jest bezlitosny: przez 4 tygodnie loguję **każdy** trening w Kilov, a nie w żadnej innej aplikacji.
 
 ## Lokalna baza zamiast oczekiwania na sieć
 

@@ -2,8 +2,8 @@
 routeSlug: kilov
 locale: en
 title: Kilov
-subtitle: One offline-first app instead of a stack of subscriptions
-summary: Kilov replaces 3–4 separate, subscription-heavy apps (workout tracker, calorie log, daily lists) with one cohesive, offline-first personal app. Phase 1 — workouts — runs on local SQLite, has 479 unit tests, and is in a 4-week real-world gym validation.
+subtitle: An athlete’s whole week in one log, even without a connection
+summary: Kilov is an offline-first training log for athletes who follow a coach’s plan. Phase 1 — workouts — runs on local SQLite, has 479 unit tests, and is in a 4-week real-world gym validation.
 year: '2026'
 role: "Bachelor's thesis"
 status: active
@@ -13,11 +13,13 @@ order: 1
 liveUrl: https://kilov.dszczepanski.dev/en/
 ---
 
-Kilov is my own mobile app, also built as my bachelor's thesis. The goal is simple: instead of 3–4 separate subscription apps — a workout tracker, a calorie log, and daily lists — one cohesive personal app that works offline and belongs to me, not to another pricing page.
+Kilov is my own mobile app, also built as my bachelor's thesis. It is a training log for athletes who follow a coach’s plan: gym, conditioning, and match day in one week, with the data stored on the phone and no connection needed.
+
+Today the gym part runs in a test build. The week with rugby, runs, and matches, and plan files for the whole team, are ready in code but not released. Food and weight are planned.
 
 ## Phase by phase, with a hard bar
 
-Kilov is not built all at once. Each module first has to prove it can genuinely replace a dedicated app — only then does the next one start. Phase 1 is workouts, and its test is unforgiving: for 4 weeks I log **every** workout in Kilov and in no other app.
+Kilov is not built all at once. Every phase has a hard bar: it has to hold up in daily use, not just in tests. Phase 1 is workouts, and its test is unforgiving: for 4 weeks I log **every** workout in Kilov and in no other app.
 
 ## Local relational storage over network spinners
 

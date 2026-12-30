@@ -31,10 +31,10 @@ export const COPY = {
         num: '01',
         title: 'Projekty',
         kilovMeta: '2026 — Praca licencjacka',
-        kilovLeadBefore: 'Jedna, spójna aplikacja ',
+        kilovLeadBefore: 'Dziennik treningowy ',
         kilovLeadStrong: 'offline-first',
         kilovLeadAfter:
-          ' zamiast 3–4 osobnych apek na abonament — trackera treningów, dziennika kalorii i codziennych list. Powstaje faza po fazie: każdy moduł musi udowodnić, że realnie zastępuje dedykowaną aplikację, zanim ruszy kolejny.',
+          ' dla zawodników, którzy trenują według planu trenera. Siłownia działa w buildzie testowym, tydzień z rugby, biegiem i meczem jest gotowy w kodzie, a jedzenie i waga są w planach. Każda faza musi sprawdzić się w codziennym użyciu.',
         kilovFactsLabel: 'Kilov w liczbach — faza 1',
         kilovFacts: [
           { label: 'Faza 1', value: 'Treningi' },
@@ -229,10 +229,10 @@ export const COPY = {
         num: '01',
         title: 'Work',
         kilovMeta: "2026 — Bachelor's thesis",
-        kilovLeadBefore: 'One cohesive, ',
+        kilovLeadBefore: 'An ',
         kilovLeadStrong: 'offline-first',
         kilovLeadAfter:
-          ' personal app replacing 3–4 separate, subscription-heavy apps — a workout tracker, a calorie log, and daily lists. Built strictly phase by phase: each module has to prove it can replace a dedicated app before the next one starts.',
+          ' training log for athletes who follow a coach’s plan. The gym part runs in a test build, the week with rugby, runs, and matches is ready in code, and food and weight are planned. Every phase has to hold up in daily use.',
         kilovFactsLabel: 'Kilov in numbers — phase 1',
         kilovFacts: [
           { label: 'Phase 1', value: 'Workouts' },
