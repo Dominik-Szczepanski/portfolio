@@ -34,7 +34,7 @@ export const COPY = {
         kilovLeadBefore: 'Dziennik treningowy ',
         kilovLeadStrong: 'offline-first',
         kilovLeadAfter:
-          ' dla zawodników, którzy trenują według planu trenera. Siłownia działa w buildzie testowym, tydzień z rugby, biegiem i meczem jest gotowy w kodzie, a jedzenie i waga są w planach. Każda faza musi sprawdzić się w codziennym użyciu.',
+          ' dla zawodników, którzy trenują według planu trenera. Siłownia działa w buildzie testowym, tydzień z motoryką, biegiem i meczem jest gotowy w kodzie, a jedzenie i waga są w planach. Każda faza musi sprawdzić się w codziennym użyciu.',
         kilovFactsLabel: 'Kilov w liczbach — faza 1',
         kilovFacts: [
           { label: 'Faza 1', value: 'Treningi' },
@@ -43,11 +43,16 @@ export const COPY = {
         ],
         kilovReadLink: 'Przeczytaj pełny opis projektu',
         kilovReadHref: '/projekty/kilov/',
-        kilovSiteLink: 'Strona aplikacji',
-        kilovSiteHref: 'https://kilov.dszczepanski.dev/',
         expandLabel: 'Rozwiń',
         collapseLabel: 'Zwiń',
         workIndex: [
+          {
+            title: 'Kilov — landing page',
+            desc: 'Strona w Astro po polsku i angielsku, z działającym podglądem aplikacji i bez trackerów',
+            when: '2026',
+            external: true,
+            href: 'https://kilov.dszczepanski.dev/',
+          },
           {
             title: 'Menedżer Ocen Okresowych',
             desc: 'Finalista (TOP 5) HackNation 2026 w Bydgoszczy — zadanie Cyfrowy Asystent Ocen Okresowych',
@@ -86,13 +91,6 @@ export const COPY = {
             desc: 'Ta strona — statyczne Astro i mały Worker na Cloudflare, publiczne repozytorium',
             when: '2026',
             external: true,
-          },
-          {
-            title: 'Kilov — landing page',
-            desc: 'Strona produktu: co już działa, co jest gotowe w kodzie, a co dopiero w planach',
-            when: '2026',
-            external: true,
-            href: 'https://kilov.dszczepanski.dev/',
           },
           {
             title: 'Zespół post-punkowy',
@@ -232,7 +230,7 @@ export const COPY = {
         kilovLeadBefore: 'An ',
         kilovLeadStrong: 'offline-first',
         kilovLeadAfter:
-          ' training log for athletes who follow a coach’s plan. The gym part runs in a test build, the week with rugby, runs, and matches is ready in code, and food and weight are planned. Every phase has to hold up in daily use.',
+          ' training log for athletes who follow a coach’s plan. The gym part runs in a test build, the week with conditioning, runs, and games is ready in code, and food and weight are planned. Every phase has to hold up in daily use.',
         kilovFactsLabel: 'Kilov in numbers — phase 1',
         kilovFacts: [
           { label: 'Phase 1', value: 'Workouts' },
@@ -241,11 +239,16 @@ export const COPY = {
         ],
         kilovReadLink: 'Read full project write-up',
         kilovReadHref: '/en/projects/kilov/',
-        kilovSiteLink: 'App website',
-        kilovSiteHref: 'https://kilov.dszczepanski.dev/en/',
         expandLabel: 'Details',
         collapseLabel: 'Hide',
         workIndex: [
+          {
+            title: 'Kilov — landing page',
+            desc: 'Astro site in Polish and English, with a working preview of the app and no trackers',
+            when: '2026',
+            external: true,
+            href: 'https://kilov.dszczepanski.dev/en/',
+          },
           {
             title: 'Performance Review Manager',
             desc: 'HackNation 2026 finalist (TOP 5, Bydgoszcz) — Digital Assistant for Periodic Evaluations',
@@ -284,13 +287,6 @@ export const COPY = {
             desc: 'This site — static Astro plus a tiny Cloudflare Worker, public repository',
             when: '2026',
             external: true,
-          },
-          {
-            title: 'Kilov — landing page',
-            desc: 'Product page: what works today, what is ready in code, and what is still planned',
-            when: '2026',
-            external: true,
-            href: 'https://kilov.dszczepanski.dev/en/',
           },
           {
             title: 'Post-punk band',

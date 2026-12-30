@@ -15,7 +15,7 @@ liveUrl: https://kilov.dszczepanski.dev/
 
 Kilov to moja autorska aplikacja mobilna, realizowana również jako praca licencjacka. To dziennik dla zawodników, którzy trenują według planu trenera: siłownia, kondycja i mecz w jednym tygodniu, z danymi zapisanymi na telefonie i bez potrzeby internetu.
 
-Dziś w buildzie testowym działa siłownia. Tydzień z rugby, biegiem i meczem oraz plany w pliku dla drużyny są gotowe w kodzie, przed wydaniem. Jedzenie i waga są w planach.
+Dziś w buildzie testowym działa siłownia. Tydzień z motoryką, biegiem i meczem oraz plany w pliku dla drużyny są gotowe w kodzie, przed wydaniem. Jedzenie i waga są w planach.
 
 ## Faza po fazie, z twardym kryterium
 

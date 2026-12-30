@@ -13,9 +13,9 @@ order: 1
 liveUrl: https://kilov.dszczepanski.dev/en/
 ---
 
-Kilov is my own mobile app, also built as my bachelor's thesis. It is a training log for athletes who follow a coach’s plan: gym, conditioning, and match day in one week, with the data stored on the phone and no connection needed.
+Kilov is my own mobile app, also built as my bachelor's thesis. It is a training log for athletes who follow a coach’s plan: gym, conditioning, and game day in one week, with the data stored on the phone and no connection needed.
 
-Today the gym part runs in a test build. The week with rugby, runs, and matches, and plan files for the whole team, are ready in code but not released. Food and weight are planned.
+Today the gym part runs in a test build. The week with conditioning, runs, and games, and plan files for the whole team, are ready in code but not released. Food and weight are planned.
 
 ## Phase by phase, with a hard bar
 
