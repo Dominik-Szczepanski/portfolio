@@ -194,12 +194,12 @@ const emphasis = (text: string) =>
               t.chapters.projects.workIndex.map((item) =>
                 'details' in item ? (
                   <details class="group border-b border-hairline">
-                    <summary class="grid cursor-pointer list-none grid-cols-1 items-baseline gap-2 py-6 transition-[padding] duration-200 hover:pl-2.5 sm:grid-cols-[1.05fr_1.65fr_auto] sm:gap-6 [&::-webkit-details-marker]:hidden">
+                    <summary class="grid cursor-pointer list-none grid-cols-1 items-baseline gap-2 py-6 transition-[padding] duration-200 hover:pl-2.5 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1.65fr)_8rem] sm:gap-6 [&::-webkit-details-marker]:hidden">
                       <strong class="text-base font-semibold tracking-[-0.01em] text-ink">
                         {item.title}
                       </strong>
                       <span class="text-[14.5px] text-muted">{item.desc}</span>
-                      <span class="inline-flex items-center gap-2 font-mono text-xs whitespace-nowrap text-faint transition-colors group-hover:text-cobalt group-open:text-cobalt">
+                      <span class="inline-flex items-center gap-2 font-mono text-xs sm:justify-self-end whitespace-nowrap text-faint transition-colors group-hover:text-cobalt group-open:text-cobalt">
                         <span>{item.when}</span>
                         <span aria-hidden="true">·</span>
                         <span class="group-open:hidden">{t.chapters.projects.expandLabel}</span>
@@ -266,13 +266,13 @@ const emphasis = (text: string) =>
                     href={'href' in item ? item.href : SITE.links.github}
                     target="_blank"
                     rel="noreferrer"
-                    class="group grid grid-cols-1 items-baseline gap-2 border-b border-hairline py-6 transition-[padding] duration-200 hover:pl-2.5 sm:grid-cols-[1.05fr_1.65fr_auto] sm:gap-6"
+                    class="group grid grid-cols-1 items-baseline gap-2 border-b border-hairline py-6 transition-[padding] duration-200 hover:pl-2.5 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1.65fr)_8rem] sm:gap-6"
                   >
                     <strong class="text-base font-semibold tracking-[-0.01em] text-ink">
                       {item.title}
                     </strong>
                     <span class="text-[14.5px] text-muted">{item.desc}</span>
-                    <span class="inline-flex items-center gap-1.5 font-mono text-xs whitespace-nowrap text-faint transition-colors group-hover:text-cobalt">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-xs sm:justify-self-end whitespace-nowrap text-faint transition-colors group-hover:text-cobalt">
                       <span>{item.when}</span>
                       <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -280,12 +280,12 @@ const emphasis = (text: string) =>
                     </span>
                   </a>
                 ) : (
-                  <div class="grid grid-cols-1 items-baseline gap-2 border-b border-hairline py-6 sm:grid-cols-[1.05fr_1.65fr_auto] sm:gap-6">
+                  <div class="grid grid-cols-1 items-baseline gap-2 border-b border-hairline py-6 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1.65fr)_8rem] sm:gap-6">
                     <strong class="text-base font-semibold tracking-[-0.01em] text-ink">
                       {item.title}
                     </strong>
                     <span class="text-[14.5px] text-muted">{item.desc}</span>
-                    <span class="font-mono text-xs whitespace-nowrap text-faint">
+                    <span class="font-mono text-xs sm:justify-self-end whitespace-nowrap text-faint">
                       {item.when}
                     </span>
                   </div>
