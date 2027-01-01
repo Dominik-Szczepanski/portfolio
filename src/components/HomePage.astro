@@ -16,6 +16,13 @@ const t = COPY[lang];
 // Header turns the Polish root into `/?lang=pl` so geo-routing never bounces it.
 const switchHref = lang === 'pl' ? '/en/' : '/';
 
+// Touch screens have no hover, so rows that open something carry a visible button on phones
+// and a cobalt label on wider screens. Rows without an action show only the date.
+const rowMeta =
+  'mt-2 flex items-center justify-between gap-2 font-mono text-xs whitespace-nowrap text-faint sm:mt-0 sm:inline-flex sm:justify-self-end';
+const rowAction =
+  'inline-flex items-center gap-2 text-cobalt transition-colors max-sm:min-h-10 max-sm:rounded-[3px] max-sm:border max-sm:border-cobalt/50 max-sm:bg-cobalt/10 max-sm:px-3.5 max-sm:text-[13px] max-sm:text-ink max-sm:group-active:bg-cobalt/25 sm:gap-1.5 sm:group-hover:text-ink';
+
 /** Split copy with `**emphasis**` markers into plain / strong segments. */
 const emphasis = (text: string) =>
   text.split(/\*\*(.+?)\*\*/g).map((part, i) => ({ text: part, strong: i % 2 === 1 }));
@@ -199,25 +206,27 @@ const emphasis = (text: string) =>
                         {item.title}
                       </strong>
                       <span class="text-[14.5px] text-muted">{item.desc}</span>
-                      <span class="inline-flex items-center gap-2 font-mono text-xs sm:justify-self-end whitespace-nowrap text-faint transition-colors group-hover:text-cobalt group-open:text-cobalt">
+                      <span class={rowMeta}>
                         <span>{item.when}</span>
-                        <span aria-hidden="true">·</span>
-                        <span class="group-open:hidden">{t.chapters.projects.expandLabel}</span>
-                        <span class="hidden group-open:inline">{t.chapters.projects.collapseLabel}</span>
-                        <svg
-                          class="h-3 w-3 transition-transform duration-200 group-open:rotate-180"
-                          viewBox="0 0 16 16"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M4 6l4 4 4-4"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          />
-                        </svg>
+                        <span aria-hidden="true" class="max-sm:hidden">·</span>
+                        <span class={rowAction}>
+                          <span class="group-open:hidden">{t.chapters.projects.expandLabel}</span>
+                          <span class="hidden group-open:inline">{t.chapters.projects.collapseLabel}</span>
+                          <svg
+                            class="h-3 w-3 text-cobalt transition-transform duration-200 group-open:rotate-180"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M4 6l4 4 4-4"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </span>
                       </span>
                     </summary>
 
@@ -263,7 +272,7 @@ const emphasis = (text: string) =>
                   </details>
                 ) : item.external ? (
                   <a
-                    href={'href' in item ? item.href : SITE.links.github}
+                    href={'href' in item ? item.href : SITE.links.portfolioRepo}
                     target="_blank"
                     rel="noreferrer"
                     class="group grid grid-cols-1 items-baseline gap-2 border-b border-hairline py-6 transition-[padding] duration-200 hover:pl-2.5 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1.65fr)_8rem] sm:gap-6"
@@ -272,11 +281,15 @@ const emphasis = (text: string) =>
                       {item.title}
                     </strong>
                     <span class="text-[14.5px] text-muted">{item.desc}</span>
-                    <span class="inline-flex items-center gap-1.5 font-mono text-xs sm:justify-self-end whitespace-nowrap text-faint transition-colors group-hover:text-cobalt">
+                    <span class={rowMeta}>
                       <span>{item.when}</span>
-                      <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
+                      <span aria-hidden="true" class="max-sm:hidden">·</span>
+                      <span class={rowAction}>
+                        <span>{'href' in item ? t.chapters.projects.openLabel : t.chapters.projects.codeLabel}</span>
+                        <svg class="h-3 w-3 text-cobalt" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
                     </span>
                   </a>
                 ) : (

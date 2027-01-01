@@ -45,6 +45,8 @@ export const COPY = {
         kilovReadHref: '/projekty/kilov/',
         expandLabel: 'Rozwiń',
         collapseLabel: 'Zwiń',
+        openLabel: 'Otwórz',
+        codeLabel: 'Kod',
         workIndex: [
           {
             title: 'Kilov — landing page',
@@ -241,6 +243,8 @@ export const COPY = {
         kilovReadHref: '/en/projects/kilov/',
         expandLabel: 'Details',
         collapseLabel: 'Hide',
+        openLabel: 'Open',
+        codeLabel: 'Code',
         workIndex: [
           {
             title: 'Kilov — landing page',
